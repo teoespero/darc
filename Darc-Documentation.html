@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Teo Espero">
+<meta name="description" content="User guide and technical reference for darc 3.3.0, the Dropbox Archive & Recovery Console.">
+<title>darc 3.3.0 | User Guide &amp; Technical Documentation</title>
+<style>
+:root { color-scheme:dark; --bg:#080d15; --surface:#101925; --surface2:#121e2d; --ink:#e1e9f1; --muted:#aabbd0; --cyan:#63e9f6; --pink:#f990eb; --green:#9beeab; --yellow:#f1d08c; --line:#293c50; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:2rem; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); }
+a { color:var(--cyan); text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--pink); outline-offset:4px; }
+.skip { position:absolute; top:0; left:-999px; padding:.5rem 1rem; background:var(--surface); } .skip:focus { left:1rem; z-index:10; }
+.layout { max-width:1450px; margin:0 auto; display:grid; grid-template-columns:260px minmax(0,1fr); min-height:100vh; }
+aside { position:sticky; top:0; max-height:100vh; overflow:auto; border-right:1px solid var(--line); padding:2rem 1.25rem; background:#0b1420; }
+.mark { font:700 2.15rem/1 var(--mono); letter-spacing:-.08em; color:var(--cyan); text-decoration:none; display:inline-block; }
+.mark span { color:var(--pink); }
+.version { font:12px/1.4 var(--mono); color:var(--muted); margin:.9rem 0 2rem; }
+nav { font:13px/1.45 var(--sans); }
+nav ul { margin:0; list-style:none; padding:0; }
+nav li { margin:.5rem 0; }
+nav a { display:block; padding:.42rem .6rem; color:var(--muted); text-decoration:none; border-left:2px solid transparent; }
+nav a:hover,nav a:focus-visible { color:var(--cyan); border-left-color:var(--pink); background:var(--surface); }
+.sidefoot { color:var(--muted); border-top:1px solid var(--line); margin-top:1.8rem; padding-top:1rem; font:12px/1.6 var(--mono); }
+main { min-width:0; padding:3rem 4.2rem 4rem; max-width:1150px; }
+h1,h2,h3,h4 { line-height:1.23; scroll-margin-top:1.5rem; }
+h1 { font:700 clamp(2rem,4.3vw,3.5rem)/1.06 var(--mono); letter-spacing:-.065em; color:var(--cyan); border-left:5px solid var(--pink); padding-left:1.1rem; margin:0 0 1.25rem; }
+h2 { color:var(--cyan); font:700 clamp(1.45rem,2.6vw,2rem)/1.25 var(--mono); letter-spacing:-.04em; margin:3.5rem 0 1.2rem; padding:1.05rem 0 .7rem; border-top:1px solid var(--line); }
+h3 { color:var(--pink); font-size:1.16rem; margin:2rem 0 .75rem; }
+h4 { color:var(--pink); font-size:1.02rem; }
+p { margin:.85rem 0; }
+strong { color:#f0f8ff; font-weight:720; }
+ul,ol { padding-left:1.65rem; } li { margin:.38rem 0; } li::marker { color:var(--cyan); }
+table { width:100%; border-collapse:collapse; margin:1.15rem 0 1.65rem; font-size:.9rem; border:1px solid var(--line); }
+th { text-align:left; color:var(--cyan); background:#142637; font:700 .84rem/1.45 var(--mono); }
+th,td { padding:.7rem .85rem; vertical-align:top; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+tbody tr:nth-child(odd) { background:#0d1723; } tbody tr:nth-child(even) { background:#101b29; }
+table:first-of-type td:first-child { color:var(--muted); }
+code { font-family:var(--mono); color:var(--green); font-size:.9em; overflow-wrap:anywhere; }
+:not(pre)>code { background:#152332; border-radius:3px; padding:.1em .25em; }
+pre { border:1px solid var(--line); border-left:3px solid var(--cyan); padding:1.1rem 1.25rem; background:#050a11; border-radius:4px; overflow-x:auto; margin:1.15rem 0 1.5rem; line-height:1.55; tab-size:4; }
+pre code { color:#cfedda; font-size:.86rem; overflow-wrap:normal; }
+blockquote { margin:1.6rem 0; padding:.8rem 1.15rem; background:#131f2e; border:1px solid #31475b; border-left:3px solid var(--pink); }
+blockquote p { margin:.35rem 0; } blockquote strong { color:var(--pink); }
+footer { margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font:12px/1.5 var(--mono); }
+@media(max-width:1000px) { main { padding:2.7rem 2rem 3rem; } .layout { grid-template-columns:220px minmax(0,1fr); } aside { padding:1.5rem .9rem; } }
+@media(max-width:730px) { .layout { display:block; } aside { position:static; max-height:none; border-right:0; border-bottom:1px solid var(--line); padding:1.25rem 1rem; } nav>ul>li { margin:.1rem 0; } nav a { padding:.2rem .4rem; } .version { margin:.6rem 0 1rem; } .sidefoot { display:none; } main { padding:1.5rem 1rem 3rem; } h2 { margin-top:2.5rem; } th,td { padding:.55rem; } table { display:block; overflow-x:auto; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { :root { color-scheme:light; } body { background:#fff; color:#202a34; font:11pt/1.45 var(--sans); } .layout { display:block; } aside,.skip { display:none; } main { max-width:none; padding:0; } h1,h2,h3,h4,strong,th,code,pre code,blockquote strong { color:#12354a; } h1,h2,h3,h4 { break-after:avoid; } h1 { border-color:#315665; } h2 { margin-top:1.6rem; } table { display:table; font-size:9.5pt; } td,th,tr { break-inside:avoid; } table,td,th,pre,blockquote { border-color:#c4d0d7; } th,tbody tr:nth-child(odd),tbody tr:nth-child(even),pre,blockquote,:not(pre)>code { background:#fff; } pre { white-space:pre-wrap; overflow-wrap:anywhere; break-inside:avoid; } a { color:#12354a; } footer { color:#405365; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to documentation</a>
+<div class="layout">
+<aside aria-label="Documentation navigation">
+<a class="mark" href="#main">darc<span>_</span></a>
+<div class="version">v3.3.0 / DOCUMENTATION</div>
+<nav aria-label="Table of contents">
+<ul>
+<li><a href="#darc--dropbox-archive--recovery-console"
+id="toc-darc--dropbox-archive--recovery-console">darc — Dropbox Archive
+&amp; Recovery Console</a>
+<ul>
+<li><a href="#1-quick-start" id="toc-1-quick-start">1. Quick
+start</a></li>
+<li><a href="#2-system-requirements-and-dependencies"
+id="toc-2-system-requirements-and-dependencies">2. System requirements
+and dependencies</a></li>
+<li><a href="#3-interface-and-keyboard-controls"
+id="toc-3-interface-and-keyboard-controls">3. Interface and keyboard
+controls</a></li>
+<li><a href="#4-connect-to-dropbox-and-select-content"
+id="toc-4-connect-to-dropbox-and-select-content">4. Connect to Dropbox
+and select content</a></li>
+<li><a href="#5-external-drive-manager-and-destination-explorer"
+id="toc-5-external-drive-manager-and-destination-explorer">5. External
+drive manager and destination explorer</a></li>
+<li><a href="#6-backup-layout-resume-and-verification"
+id="toc-6-backup-layout-resume-and-verification">6. Backup layout,
+resume and verification</a></li>
+<li><a href="#7-drive-space-protection"
+id="toc-7-drive-space-protection">7. Drive-space protection</a></li>
+<li><a href="#8-logs-error-dialogs-and-local-state"
+id="toc-8-logs-error-dialogs-and-local-state">8. Logs, error dialogs and
+local state</a></li>
+<li><a href="#9-code-architecture-and-execution-flow"
+id="toc-9-code-architecture-and-execution-flow">9. Code architecture and
+execution flow</a></li>
+<li><a href="#10-security-reliability-and-limitations"
+id="toc-10-security-reliability-and-limitations">10. Security,
+reliability and limitations</a></li>
+<li><a href="#11-revision-history" id="toc-11-revision-history">11.
+Revision history</a></li>
+</ul></li>
+</ul>
+</nav>
+<div class="sidefoot">TEO ESPERO<br>2026-12-30<br>GNU/Linux • Bash + Python</div>
+</aside>
+<main id="main">
+<h1 id="darc--dropbox-archive--recovery-console">darc — Dropbox Archive
+&amp; Recovery Console</h1>
+<p><strong>Technical documentation • User guide • Version
+3.3.0</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Author</td>
+<td>Teo Espero</td>
+</tr>
+<tr class="even">
+<td>Release</td>
+<td>3.3.0</td>
+</tr>
+<tr class="odd">
+<td>Document date</td>
+<td>December 30, 2026</td>
+</tr>
+<tr class="even">
+<td>Program</td>
+<td><code>darc.sh</code></td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>GNU/Linux (Ubuntu/Debian recommended)</td>
+</tr>
+<tr class="even">
+<td>Architecture</td>
+<td>Bash + embedded Python 3 + rclone + SQLite</td>
+</tr>
+<tr class="odd">
+<td>Interface</td>
+<td>Full-screen cyberpunk terminal grid</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Purpose:</strong> Create an independent, browsable copy of
+selected Dropbox files and folders on an external drive, without
+downloading unchanged files again or automatically deleting historical
+backups.</p>
+</blockquote>
+<p>This guide describes the actual darc 3.3.0 source. The script is the
+complete application; the HTML and Markdown versions of this guide are
+documentation, not additional runtime dependencies.</p>
+<h2 id="1-quick-start">1. Quick start</h2>
+<ol type="1">
+<li><p>Save <code>darc.sh</code> in a directory you own.</p></li>
+<li><p>Open a regular Linux terminal, ideally maximized. Run:</p>
+<pre class="bash"><code>chmod +x darc.sh
+./darc.sh</code></pre></li>
+<li><p>Allow the dependency checker to finish. If missing packages are
+found, approve installation only if you want darc to install
+them.</p></li>
+<li><p>Press <strong>S</strong> to select a configured rclone remote, or
+<strong>N</strong> inside the source dialog to connect a new Dropbox
+account. Complete Dropbox's official browser authorization.</p></li>
+<li><p>Wait for the read-only inventory to finish. Press
+<strong>B</strong> to browse and select files or folders, or
+<strong>A</strong> inside the picker for the entire configured remote.
+Press <strong>S</strong> inside the picker and confirm.</p></li>
+<li><p>Connect the external drive. Press <strong>M</strong> to mount it
+if needed. Press <strong>E</strong> to explore it and choose an existing
+writable folder, or <strong>D</strong> to enter the destination
+path.</p></li>
+<li><p>Press <strong>R</strong> to start the backup. Watch the current
+file and overall progress.</p></li>
+<li><p>Press <strong>P</strong> whenever you need to stop. Wait for the
+paused status before unplugging or unmounting the drive.</p></li>
+<li><p>Press <strong>R</strong> later to resume. After a successful run,
+press <strong>V</strong> to verify.</p></li>
+<li><p>Press <strong>L</strong> to inspect the log and
+<strong>Q</strong> to exit. Before disconnecting a removable disk, use
+the drive manager to unmount and safely eject it.</p></li>
+</ol>
+<p>Run darc as your normal user, not with <code>sudo ./darc.sh</code>.
+Administrator permission is needed only for certain package-management
+or device operations; the backup itself should use your normal account
+and its rclone configuration.</p>
+<pre class="bash"><code>./darc.sh --version    # Show application version
+./darc.sh --history    # Show authorship and revision history
+./darc.sh --help       # Show command-line usage</code></pre>
+<h2 id="2-system-requirements-and-dependencies">2. System requirements
+and dependencies</h2>
+<h3 id="required-environment">Required environment</h3>
+<ul>
+<li>GNU/Linux with Bash 4 or newer, GNU core utilities and an
+interactive terminal. The script expects Linux mount and device tools;
+it is not a native Windows or macOS application.</li>
+<li>Python 3 with the SQLite module available (normally included in
+Ubuntu/Debian's Python installation).</li>
+<li>A working rclone installation that supports Dropbox, JSON listings
+and logs, and the configuration commands used by this release.</li>
+<li>Internet access for Dropbox and package installation; a browser for
+the integrated Dropbox OAuth sign-in.</li>
+<li>A writable destination. An external disk with a suitable filesystem
+and enough free space is recommended. The free-space guard requires at
+least 30% user-available space.</li>
+<li>A terminal of at least 36 columns by 22 rows; a wider terminal makes
+the file grid and full shortcut labels much easier to read.</li>
+</ul>
+<h3 id="dependency-reference">Dependency reference</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Dependency / package</th>
+<th>Commands or modules used</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bash (<code>bash</code>)</td>
+<td>Shell builtins, arrays, traps, functions, command substitution</td>
+<td>Startup, hotkeys, settings, job lifecycle and dashboard</td>
+</tr>
+<tr class="even">
+<td>rclone (<code>rclone</code>)</td>
+<td><code>listremotes</code>, <code>config</code>, <code>lsjson</code>,
+<code>copy</code>, <code>check</code></td>
+<td>Connect to Dropbox, enumerate, copy and verify</td>
+</tr>
+<tr class="odd">
+<td>Python (<code>python3</code>)</td>
+<td><code>python3</code>; <code>sqlite3</code>, <code>json</code>,
+<code>subprocess</code>, <code>signal</code>, <code>threading</code>,
+<code>pathlib</code>, and other standard modules</td>
+<td>Embedded worker, inventory, dialogs, drive discovery, state and
+progress</td>
+</tr>
+<tr class="even">
+<td>GNU coreutils (<code>coreutils</code>)</td>
+<td><code>fold</code>, <code>tac</code>, <code>head</code>,
+<code>ln</code>, <code>realpath</code>, <code>sha256sum</code>,
+<code>date</code>, <code>tail</code>, <code>tr</code>, <code>wc</code>,
+<code>df</code>, <code>mktemp</code>, <code>mkdir</code>,
+<code>mv</code>, <code>chmod</code>, <code>cut</code>, <code>rm</code>,
+<code>sleep</code>, <code>env</code></td>
+<td>Paths, logs, disk space, hashes, safe temporary files and shell
+utilities</td>
+</tr>
+<tr class="odd">
+<td>util-linux (<code>util-linux</code>)</td>
+<td><code>findmnt</code>, <code>lsblk</code>, <code>flock</code></td>
+<td>Mount identity, disk detection and single-instance lock</td>
+</tr>
+<tr class="even">
+<td>ncurses utilities (<code>ncurses-bin</code>)</td>
+<td><code>tput</code></td>
+<td>Terminal dimensions and color capability</td>
+</tr>
+<tr class="odd">
+<td>GNU grep (<code>grep</code>)</td>
+<td><code>grep</code></td>
+<td>Match remote names and filter shell output</td>
+</tr>
+<tr class="even">
+<td>UDisks2 (<code>udisks2</code>, optional)</td>
+<td><code>udisksctl</code></td>
+<td>Mount, unmount, unlock/lock LUKS and safely power off removable
+disks</td>
+</tr>
+<tr class="odd">
+<td>APT and sudo (conditional)</td>
+<td><code>apt-get</code>, <code>sudo</code></td>
+<td>Install missing packages on Debian/Ubuntu with administrator
+approval</td>
+</tr>
+</tbody>
+</table>
+<p>No pip installation, separate Python source file, standalone SQLite
+command-line program or Dropbox desktop client is required. All Python
+code is embedded in the Bash script.</p>
+<h3 id="automatic-dependency-installation">Automatic dependency
+installation</h3>
+<p>On startup, <code>discover_dependencies()</code> checks the required
+commands using <code>command -v</code>, maps missing commands to
+packages and removes duplicate package names. A Bash-only dialog works
+even before Python or rclone is available. If you agree to install
+missing packages, <code>bootstrap()</code> uses APT; it displays stages
+for updating the package index, installing packages and checking the
+result. A masked password dialog requests sudo authentication only if
+needed. These progress percentages represent installation stages, not
+measured download completion.</p>
+<p>If you decline, APT is unavailable, or installation fails, the
+application stops with a readable message. UDisks2 is checked and
+offered separately on first use of drive-management features.</p>
+<p>For a manual Ubuntu/Debian installation:</p>
+<pre class="bash"><code>sudo apt update
+sudo apt install bash python3 rclone coreutils util-linux ncurses-bin grep
+# Optional: external-drive management
+sudo apt install udisks2</code></pre>
+<p>On other Linux distributions, use the appropriate package manager.
+Automatic installation in this release specifically uses APT.</p>
+<h2 id="3-interface-and-keyboard-controls">3. Interface and keyboard
+controls</h2>
+<p>The dashboard uses the available terminal width and height, framed
+panels, a folder/file list, a transfer/error panel and one footer row.
+Its cyan, magenta, yellow, green, grey and red colors distinguish
+information, shortcuts and processing states. Smaller terminals get
+abbreviated footer labels rather than a wrapping menu.</p>
+<p>The display can follow the folder currently being processed, or let
+you inspect other folders while work continues. The transfer panel shows
+the current folder, file, FILE progress, DROPBOX progress, counts, speed
+and estimated time when available. During metadata crawling, the total
+is unknown until the crawl finishes.</p>
+<h3 id="file-color-and-status-legend">File color and status legend</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Marker</th>
+<th>Color</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[ .. ]</code></td>
+<td>Grey</td>
+<td>Pending; discovered but not yet processed</td>
+</tr>
+<tr class="even">
+<td><code>[ &gt; ]</code></td>
+<td>Yellow</td>
+<td>Currently transferring or checking</td>
+</tr>
+<tr class="odd">
+<td><code>[OK]</code></td>
+<td>Green</td>
+<td>Copy or verification completed</td>
+</tr>
+<tr class="even">
+<td><code>[==]</code></td>
+<td>Green</td>
+<td>Already backed up; unchanged</td>
+</tr>
+<tr class="odd">
+<td><code>[!!]</code></td>
+<td>Red</td>
+<td>File encountered an error</td>
+</tr>
+</tbody>
+</table>
+<p>Inventory alone does not establish that a file is already backed up.
+Green completion is reported from actual rclone events during copy or
+verification.</p>
+<h3 id="main-shortcuts">Main shortcuts</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>R</strong> or 1</td>
+<td>Run / resume backup</td>
+</tr>
+<tr class="even">
+<td><strong>P</strong> or 2</td>
+<td>Pause current backup or verification; pause inventory if that is
+running</td>
+</tr>
+<tr class="odd">
+<td><strong>D</strong> or 3</td>
+<td>Destination dialog</td>
+</tr>
+<tr class="even">
+<td><strong>M</strong></td>
+<td>Mount and removable-drive manager</td>
+</tr>
+<tr class="odd">
+<td><strong>E</strong></td>
+<td>Destination folder explorer</td>
+</tr>
+<tr class="even">
+<td><strong>S</strong> or 4</td>
+<td>Dropbox/source connection dialog</td>
+</tr>
+<tr class="odd">
+<td><strong>B</strong></td>
+<td>Browse and select Dropbox files/folders</td>
+</tr>
+<tr class="even">
+<td><strong>T</strong></td>
+<td>Refresh the read-only Dropbox inventory, then open the picker</td>
+</tr>
+<tr class="odd">
+<td><strong>V</strong> or 5</td>
+<td>Verify the selected files against Dropbox</td>
+</tr>
+<tr class="even">
+<td><strong>L</strong> or 6</td>
+<td>Toggle newest-first activity log</td>
+</tr>
+<tr class="odd">
+<td><strong>H</strong> or 7</td>
+<td>Toggle help view</td>
+</tr>
+<tr class="even">
+<td><strong>Q</strong> or 8</td>
+<td>Quit safely</td>
+</tr>
+<tr class="odd">
+<td><strong>F</strong></td>
+<td>Follow the active folder automatically</td>
+</tr>
+<tr class="even">
+<td><strong>J / K</strong> or Down / Up</td>
+<td>Scroll files in the current folder</td>
+</tr>
+<tr class="odd">
+<td><strong>[ / ]</strong> or Left / Right</td>
+<td>Move to the previous / next folder</td>
+</tr>
+<tr class="even">
+<td><strong>X</strong>, Enter or Esc</td>
+<td>Dismiss the error panel</td>
+</tr>
+</tbody>
+</table>
+<p>The transfer and error panels do not prevent normal dashboard
+shortcuts. Source, destination, drive management, selection changes and
+new jobs are guarded while a backup or verification is active. Pause
+first and wait for the job to stop. Context-specific dialogs have their
+own keys: for example, <strong>S</strong> saves a selection when
+browsing, rather than opening the source connection dialog.</p>
+<p>For terminals with limited Unicode or color support:</p>
+<pre class="bash"><code>DARC_ASCII=1 ./darc.sh
+NO_COLOR=1 ./darc.sh</code></pre>
+<p>The first uses ASCII borders; the second disables dashboard color.
+Use a UTF-8, color-capable terminal for the intended appearance.</p>
+<h2 id="4-connect-to-dropbox-and-select-content">4. Connect to Dropbox
+and select content</h2>
+<h3 id="connect-the-source">Connect the source</h3>
+<p>Press <strong>S</strong> on the main grid. darc lists configured
+rclone remotes in a centered dialog. Use Up/Down or J/K to choose
+one.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Enter</td>
+<td>Check read-only access to the highlighted remote and select it</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>Create a new Dropbox remote with a unique name</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Renew authorization of the highlighted Dropbox remote</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Refresh the remote list</td>
+</tr>
+<tr class="odd">
+<td>Q / Esc</td>
+<td>Close the dialog</td>
+</tr>
+</tbody>
+</table>
+<p>A new remote can be named <code>dropbox</code>. rclone uses OAuth (an
+authorization flow) in your browser. Sign in and approve access with
+Dropbox itself, including any required MFA. You should never enter your
+Dropbox account password directly into darc. Connection progress
+indicates the authorization and verification stages; it is not a
+file-transfer progress bar.</p>
+<p>If the browser does not open, follow the authorization instructions
+displayed by the connection dialog, or configure rclone separately
+before selecting its remote:</p>
+<pre class="bash"><code>rclone config
+rclone listremotes</code></pre>
+<p>Once access is verified, darc saves the source name and starts a
+<strong>read-only inventory</strong>. The listing fetches file and
+folder metadata, not file contents. A destination is not required to
+perform this scan. On a first connection, when no saved selection
+exists, the selection dialog opens after the inventory completes. The
+saved source is scanned again on subsequent launches.</p>
+<h3 id="select-a-file-folder-multiple-items-or-everything">Select a
+file, folder, multiple items or everything</h3>
+<p>Press <strong>B</strong> to open the picker after the inventory is
+ready. If the inventory is still running, darc opens the picker when it
+finishes. <strong>T</strong> forces a fresh inventory.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J / K or Up / Down</td>
+<td>Move the highlight</td>
+</tr>
+<tr class="even">
+<td>Space</td>
+<td>Toggle the highlighted file or folder</td>
+</tr>
+<tr class="odd">
+<td>Enter</td>
+<td>Open a highlighted folder</td>
+</tr>
+<tr class="even">
+<td>Backspace</td>
+<td>Go up one folder; exit search</td>
+</tr>
+<tr class="odd">
+<td>A</td>
+<td>Select the entire configured remote, including root-level files</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>Clear all selections</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Find names or paths throughout the inventory</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>Confirm and save the selection</td>
+</tr>
+<tr class="odd">
+<td>Q / Esc</td>
+<td>Cancel without saving changes</td>
+</tr>
+</tbody>
+</table>
+<p>A checked folder includes all its descendants, even deeply nested
+files and empty subfolders. A checked individual file includes only that
+file while preserving its relative directory path. Multiple folders and
+individual files may be combined. Items inherited through a selected
+parent are included automatically; there is no exclusion mechanism
+inside a checked parent. To exclude something, uncheck the parent and
+select the desired children instead.</p>
+<p>Selections are saved separately for each rclone remote. A missing or
+invalid selection never silently means “all.” Choosing all or explicitly
+selecting a parent means newly discovered descendants can be included
+when the next backup performs its fresh crawl. If an explicitly selected
+item disappears or changes between file and folder, darc stops before
+transfer and requests refreshed selections.</p>
+<p>Example: select the folder <code>Documents/Taxes</code> and the file
+<code>Photos/family.jpg</code>. darc backs up every item under
+<code>Documents/Taxes</code> and just that photograph; it does not back
+up the entire <code>Photos</code> folder.</p>
+<h2 id="5-external-drive-manager-and-destination-explorer">5. External
+drive manager and destination explorer</h2>
+<h3 id="mount-and-safely-remove-drives">Mount and safely remove
+drives</h3>
+<p>Connect the drive, press <strong>M</strong>, and select the
+appropriate USB/removable device or partition. The dialog presents
+device and filesystem information, mount status and capacity when
+available.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Enter</td>
+<td>Browse a mounted filesystem</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>Mount the selected filesystem</td>
+</tr>
+<tr class="odd">
+<td>U</td>
+<td>Unmount the selected filesystem</td>
+</tr>
+<tr class="even">
+<td>L</td>
+<td>Unlock a LUKS container or lock an eligible unlocked container</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Safely power off/eject the selected physical drive</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Refresh devices</td>
+</tr>
+<tr class="odd">
+<td>Q / Esc</td>
+<td>Return to the dashboard</td>
+</tr>
+</tbody>
+</table>
+<p>darc uses <code>lsblk</code> and <code>findmnt</code> to identify
+devices, and <code>udisksctl</code> to perform supported storage
+operations. It does not format or partition disks, create LUKS
+containers, mount arbitrary system disks or force unmount. Non-removable
+system devices, swap, nested mounts and protected mount paths are
+guarded. Linux policy authorization and device capabilities still
+determine whether operations succeed.</p>
+<p>LUKS is Linux disk encryption. An already encrypted removable volume
+can be unlocked using a masked passphrase dialog. The passphrase is
+supplied to UDisks through standard input rather than a command-line
+argument. An unlocked volume behaves as a normal mounted filesystem.</p>
+<h3 id="select-and-manage-destination-folders">Select and manage
+destination folders</h3>
+<p>Press <strong>D</strong> to enter an existing writable path directly,
+or <strong>E</strong> to browse using the destination explorer. A path
+such as <code>/media/teo/ARCHIVE</code> is only an example; your actual
+mount point depends on your machine. The application requests explicit
+<code>LOCAL</code> confirmation if selecting the root or home filesystem
+rather than a separate filesystem.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action inside the explorer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J / K or Up / Down</td>
+<td>Navigate the highlighted directory</td>
+</tr>
+<tr class="even">
+<td>Enter</td>
+<td>Open a folder</td>
+</tr>
+<tr class="odd">
+<td>Backspace</td>
+<td>Move to its parent within the permitted filesystem</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>Create a new folder</td>
+</tr>
+<tr class="odd">
+<td>R</td>
+<td>Rename the highlighted folder without overwriting another</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Permanently delete the highlighted folder after typing DELETE</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td>Select the current folder as the backup destination</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Refresh the listing</td>
+</tr>
+<tr class="odd">
+<td>Q / Esc</td>
+<td>Cancel / return</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Warning:</strong> Explorer deletion is a deliberate
+destructive operation, not a move to Trash. Review the folder contents
+before confirming. This feature cannot be used to delete the managed
+backup tree or the saved destination through the protected explorer
+paths. The backup operation itself never propagates Dropbox
+deletions.</p>
+<p>The explorer guards its root, does not follow arbitrary symlinks,
+prevents traversal into nested mounts and uses a no-overwrite rename
+operation. darc remembers the canonical destination, mount target,
+source device and filesystem UUID. If the same drive is remounted at a
+different location, darc can recognize the UUID and attempt to rebind
+the saved relative destination. Reconnect the original disk before
+resuming, not a different drive that happens to have the same mount
+path.</p>
+<h2 id="6-backup-layout-resume-and-verification">6. Backup layout,
+resume and verification</h2>
+<h3 id="where-your-backup-is-stored">Where your backup is stored</h3>
+<p>For each configured source, darc constructs a separate archive under
+your selected destination. The source label is sanitized, and a
+12-character SHA-256 prefix differentiates remotes with otherwise
+similar names.</p>
+<pre class="text"><code>&lt;chosen destination&gt;/
+└── Dropbox-Vault/
+    └── &lt;remote-label&gt;-&lt;12-character hash&gt;/
+        ├── Files/
+        │   ├── Documents/
+        │   └── Photos/
+        └── Versions/
+            └── &lt;backup run timestamp&gt;/
+                └── Documents/
+                    └── report.pdf</code></pre>
+<ul>
+<li><strong>Files/</strong> contains ordinary file copies, preserving
+their relative folder structure. Read them directly with your file
+manager, without darc or an active Dropbox subscription.</li>
+<li><strong>Versions/</strong> receives older destination versions when
+a changed source file replaces them. Each run uses a unique timestamp,
+including nanoseconds.</li>
+<li>A Dropbox deletion is <strong>not</strong> propagated to the
+archive. A previously backed-up file may remain in Files even when it is
+no longer in Dropbox or selected.</li>
+<li>Versions are not full snapshots. They contain prior copies of
+replaced files; unused data is not pruned automatically. Plan for growth
+and manage archive retention independently.</li>
+</ul>
+<h3 id="why-the-app-remembers-completed-backups">Why the app remembers
+completed backups</h3>
+<p>darc does not rely on a fragile “downloaded files” list to decide
+what to transfer. Every run asks rclone to compare the current source
+with the existing destination. rclone skips files it determines are
+unchanged, ordinarily using file size, modification time and available
+backend capabilities. New or changed files are copied and completed
+unchanged files are not downloaded again under normal comparison
+behavior.</p>
+<p>The SQLite database records what happened during the current job, and
+the settings persist across launches, but the <strong>existing Files
+directory</strong> is the durable basis for incremental backup. Moving
+to a different empty destination naturally requires new downloads.</p>
+<h3 id="pause-resume-and-recovery">Pause, resume, and recovery</h3>
+<p><strong>P</strong> sends a graceful stop request to the worker, which
+relays termination to the active rclone process. darc retains completed
+copies and marks interrupted active rows as pending. When you press
+<strong>R</strong>, a new run performs a fresh crawl and compares the
+files already in place. There is no promise of resuming an individual
+download at the same byte offset; a partially transferred file may
+restart.</p>
+<p>Quit using <strong>Q</strong> for orderly shutdown. If the
+application or machine is unexpectedly stopped, startup recognizes a
+saved Running, Verifying or Stopping status as interrupted. Reconnect
+the correct drive, then run again. Wait for active work to stop before
+unmounting or powering off.</p>
+<h3 id="verify-the-archive">Verify the archive</h3>
+<p>After copying, press <strong>V</strong>. Verification uses
+<code>rclone check --one-way</code> with the current selection against
+the Files tree. It compares supported hashes and sizes according to the
+available backend features. Source files missing from or differing in
+the backup are problems; extra destination files are allowed because
+darc retains previous content and does not synchronize deletions.</p>
+<p>If verification fails, review the error dialog and log. Correct the
+cause, rerun the backup and verify again. Verification is not a proof
+that every historic version is intact, nor a substitute for a test
+restore.</p>
+<h3 id="recover-a-file">Recover a file</h3>
+<p>Open the appropriate file under Files on the backup drive. For an
+older retained version, locate it under Versions and the relevant run
+timestamp. Copy that file to a separate recovery folder before editing
+or uploading it. darc does not provide an automatic restore-to-Dropbox
+function, so restoration to the cloud is a separate intentional
+operation.</p>
+<h2 id="7-drive-space-protection">7. Drive-space protection</h2>
+<p>The guard measures available space with GNU
+<code>df -B1 --output=size,avail</code> and uses bytes available to the
+normal user, excluding filesystem-reserved blocks.</p>
+<pre class="text"><code>Available percentage = available bytes / total bytes × 100
+Allow backup only when available bytes × 100 &gt;= total bytes × 30</code></pre>
+<p>For a 1 TB volume, a minimum of roughly 300 GB must be available. The
+exact comparison uses bytes, so 30% is allowed but anything below is
+blocked. The displayed percentage may be rounded.</p>
+<p>Before a copy starts, darc blocks it if the available-space reading
+is below 30% or cannot be obtained reliably. A worker-side monitor
+checks again during the crawl and backup, approximately once per second,
+and requests termination if the guard trips. The dialog explains how
+much space remains and what to do next. Free space or use a larger disk,
+then press <strong>R</strong>.</p>
+<p>This is a protective reserve, not an advance calculation of whether
+every selected file will fit. A large transfer or another process can
+consume space before the next check and stop request takes effect. A
+drive at exactly 30% may fall below the threshold as soon as data is
+written. Version retention also consumes additional space. Verification
+and metadata inventory do not copy data into the archive and are not
+subject to the backup-space preflight.</p>
+<h2 id="8-logs-error-dialogs-and-local-state">8. Logs, error dialogs and
+local state</h2>
+<h3 id="activity-log-format">Activity log format</h3>
+<p>All user-facing job and drive-manager log events use local date and
+time:</p>
+<pre class="text"><code>date/time: action: result</code></pre>
+<p>Illustrative entries (newest first):</p>
+<pre class="text"><code>2026-12-30 21:45:18: BACKUP: Completed successfully
+2026-12-30 21:45:15: COPY Documents/report.pdf: Copied (new)
+2026-12-30 21:45:12: SKIP Photos/family.jpg: Already backed up; unchanged
+2026-12-30 21:45:03: SCAN: Started listing remote folders and files</code></pre>
+<p>Press <strong>L</strong> for the activity-log view. The stable
+<code>darc.log</code> link refers to the latest backup, verification or
+space-guard log, when available. A metadata scan has its own inventory
+log. The worker appends to a chronological private journal and publishes
+a reversed version with <code>tac</code> and an atomic replacement.
+Publication is batched during large jobs (roughly every 2, 10 or 30
+seconds according to journal size), with a final publication at job
+completion. It is therefore not an exact instant-by-instant feed of
+every event.</p>
+<h3 id="stored-files">Stored files</h3>
+<p>For standard XDG defaults, darc uses the following locations. The
+inherited name <code>dropbox-vault</code> is intentional for
+compatibility with earlier releases.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~/.config/dropbox-vault/settings</code></td>
+<td>Saved source, destination, mount target, mount source and filesystem
+UUID; five literal lines</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/last-run</code></td>
+<td>Last status, job log path, source and destination</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/selections/&lt;hash&gt;.json</code></td>
+<td>Saved per-remote selection; full source-name SHA-256 hash</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/inventory/&lt;hash&gt;.sqlite3</code></td>
+<td>Read-only metadata inventory cache; refreshed on a new scan</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/inventory/&lt;hash&gt;.log</code></td>
+<td>Metadata crawl activity log</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/logs/&lt;run&gt;-backup.log</code></td>
+<td>Individual backup activity log</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/logs/&lt;run&gt;-verify.log</code></td>
+<td>Individual verification activity log</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/logs/&lt;run&gt;-space-guard.log</code></td>
+<td>Refused backup due to insufficient or unknown free space</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/logs/&lt;run&gt;-backup.sqlite3</code></td>
+<td>Per-job inventory, progress and file state (verification has its own
+database as well)</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/darc.log</code></td>
+<td>Stable link to latest job or guard activity log</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/drive-manager.log</code></td>
+<td>Device, connection and explorer actions</td>
+</tr>
+<tr class="even">
+<td><code>~/.local/state/dropbox-vault/ui-diagnostics.log</code></td>
+<td>Unexpected application diagnostics</td>
+</tr>
+<tr class="odd">
+<td><code>~/.local/state/dropbox-vault/lock</code></td>
+<td>Single-instance lock file</td>
+</tr>
+</tbody>
+</table>
+<p>Other generated files include job/inventory
+<code>.diagnostics</code>, temporary filter and journal files, and
+SQLite WAL/SHM files. Do not delete or modify them during a job. When
+XDG_CONFIG_HOME or XDG_STATE_HOME is set, darc uses the corresponding
+base path instead.</p>
+<p>For the default state path, use these from a separate terminal:</p>
+<pre class="bash"><code>head -n 30 ~/.local/state/dropbox-vault/darc.log
+ls -lt ~/.local/state/dropbox-vault/logs/
+head -n 30 ~/.local/state/dropbox-vault/drive-manager.log</code></pre>
+<p>Detailed logs can contain filenames, paths, remote names and error
+messages. Inspect and redact them before sharing.</p>
+<h3 id="common-problems-and-next-actions">Common problems and next
+actions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Error / symptom</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dropbox listing failed or folders do not appear</td>
+<td>Use T to refresh, or S to recheck the source; reconnect with C if
+authorization expired. Make sure the configured remote exposes the
+required root.</td>
+</tr>
+<tr class="even">
+<td>Remote authorization expired</td>
+<td>Reconnect the Dropbox remote in the source dialog or repair it via
+rclone config. Complete browser login and MFA.</td>
+</tr>
+<tr class="odd">
+<td>No selection</td>
+<td>Press B, mark desired items, then S to save and confirm.</td>
+</tr>
+<tr class="even">
+<td>Selected item changed or is missing</td>
+<td>Press T, check the new inventory, then B/S to save a corrected
+selection.</td>
+</tr>
+<tr class="odd">
+<td>Drive unavailable, changed identity or read-only</td>
+<td>Pause, reconnect the correct disk, use M to mount, then D or E to
+choose a writable destination if necessary.</td>
+</tr>
+<tr class="even">
+<td>Below 30% free space / cannot measure space</td>
+<td>Free space or connect a larger drive; ensure df can read it, then
+R.</td>
+</tr>
+<tr class="odd">
+<td>Network timeout or rate limit</td>
+<td>Check connectivity; allow rclone retries or retry later.</td>
+</tr>
+<tr class="even">
+<td>Access blocked</td>
+<td>Check Dropbox permissions and destination ownership/write
+access.</td>
+</tr>
+<tr class="odd">
+<td>Verification mismatch or missing copy</td>
+<td>Inspect the log and file; retry the backup or repair the copy, then
+V again.</td>
+</tr>
+<tr class="even">
+<td>Another instance is running</td>
+<td>Close the other darc process normally; do not arbitrarily delete the
+lock file.</td>
+</tr>
+<tr class="odd">
+<td>Installation / authorization failure</td>
+<td>Read the startup dialog and indicated installer log. Install
+dependencies manually or ask the system administrator.</td>
+</tr>
+<tr class="even">
+<td>Display is too small / corrupted</td>
+<td>Maximize the terminal; use DARC_ASCII=1 if Unicode borders do not
+display properly.</td>
+</tr>
+</tbody>
+</table>
+<p>Error dialogs translate common rclone or Linux error patterns into a
+title, plain-language detail, suggested action and affected item.
+Unrecognized errors use a fallback message; consult the technical
+diagnostics as needed.</p>
+<h2 id="9-code-architecture-and-execution-flow">9. Code architecture and
+execution flow</h2>
+<p>darc is one Bash script containing a Python heredoc named
+<code>DARC_ENGINE</code>. The shell acts as the application controller;
+the Python process handles structured data, background work and local
+storage dialogs. The following map describes the relationship between
+these components.</p>
+<pre class="text"><code>                      darc.sh
+                         |
+           +-------------+--------------+
+           |                            |
+    Bash controller              Embedded Python 3
+    startup / hotkeys            engine() / DARC_ENGINE
+    state / dashboard                   |
+           |                +-----------+------------+
+           |                |                        |
+           |            Worker process          Dialog process
+           |            scan/copy/check         picker/drive/source
+           |                |                        |
+           +------- SQLite snapshots          lsblk / findmnt /
+                            |                 udisksctl / rclone config
+                           rclone
+                            |
+                      Dropbox remote
+                            |
+                       External disk
+                   Files/ and Versions/</code></pre>
+<h3 id="main-code-sections">Main code sections</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Code section</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Header and global variables</td>
+<td>Author, revisions, APP/VERSION, XDG paths, source/destination, state
+flags and color configuration</td>
+</tr>
+<tr class="even">
+<td><code>engine()</code> / <code>DARC_ENGINE</code></td>
+<td>Launch embedded Python via standard input, dispatch internal
+operations</td>
+</tr>
+<tr class="odd">
+<td><code>usage()</code> and argument dispatch</td>
+<td>Help, version, revision history and internal worker/dialog entry
+points</td>
+</tr>
+<tr class="even">
+<td><code>bootstrap()</code>, <code>discover_dependencies()</code>,
+<code>boot_sudo()</code>, <code>apt_stage()</code></td>
+<td>Detect dependencies; request permission, authenticate and
+install</td>
+</tr>
+<tr class="odd">
+<td><code>unlock_rclone_config()</code></td>
+<td>Detect encrypted rclone configuration; prompt for password
+locally</td>
+</tr>
+<tr class="even">
+<td><code>save_config()</code>, <code>load_config()</code>,
+<code>save_state()</code>, <code>load_state()</code></td>
+<td>Persist settings and restart status using literal text and atomic
+replacement</td>
+</tr>
+<tr class="odd">
+<td><code>destination_ok()</code>,
+<code>refresh_preferred_mount()</code>, <code>prepare_tree()</code></td>
+<td>Check correct drive identity and safely prepare archive
+directories</td>
+</tr>
+<tr class="even">
+<td><code>choose_source()</code>, <code>source_dialog()</code></td>
+<td>Configure/verify a remote, save it and trigger an inventory</td>
+</tr>
+<tr class="odd">
+<td><code>start_inventory()</code>, <code>poll_inventory()</code>,
+<code>browse_selection()</code></td>
+<td>Start and monitor source scan; load the selection picker</td>
+</tr>
+<tr class="even">
+<td><code>folder_picker()</code>, <code>read_selection()</code>,
+<code>make_selection_filter()</code></td>
+<td>Browse folders, store selections, validate them, construct rclone
+rules</td>
+</tr>
+<tr class="odd">
+<td><code>start_job()</code>, <code>worker()</code>,
+<code>request_pause()</code>, <code>poll_job()</code></td>
+<td>Create, run, stop and monitor backup or verify jobs</td>
+</tr>
+<tr class="even">
+<td><code>space_status()</code>, <code>space_preflight()</code></td>
+<td>Calculate available space; refuse or stop unsafe copy jobs</td>
+</tr>
+<tr class="odd">
+<td><code>open_db()</code>, <code>insert_item()</code>,
+<code>set_file()</code>, <code>snapshot()</code></td>
+<td>Maintain the SQLite inventory and convert data to UI-friendly
+snapshots</td>
+</tr>
+<tr class="even">
+<td><code>explain_error()</code>, <code>report_error()</code>,
+<code>raise_error()</code></td>
+<td>Map technical failures to useful error dialogs</td>
+</tr>
+<tr class="odd">
+<td><code>Terminal</code>, <code>storage_ui()</code>,
+<code>drive_manager()</code></td>
+<td>Render dialogs and operate allowed local storage devices</td>
+</tr>
+<tr class="even">
+<td><code>show_grid()</code>, <code>present_grid()</code>,
+<code>footer_menu()</code>, <code>draw_dialog()</code></td>
+<td>Render responsive full-screen terminal, one-row menu and progress
+panels</td>
+</tr>
+<tr class="odd">
+<td><code>stop_and_wait()</code>, <code>cleanup()</code></td>
+<td>Shut down background work and restore terminal state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-1--bootstrap-and-persistent-settings">Step 1 — Bootstrap
+and persistent settings</h3>
+<p>The source begins with:</p>
+<pre class="bash"><code>set -u
+set -o pipefail
+umask 077
+APP=&quot;darc&quot;
+VERSION=&quot;3.3.0&quot;
+CONFIG_DIR=&quot;${XDG_CONFIG_HOME:-$HOME/.config}/dropbox-vault&quot;
+STATE_DIR=&quot;${XDG_STATE_HOME:-$HOME/.local/state}/dropbox-vault&quot;</code></pre>
+<p><code>set -u</code> detects unexpected references to unset shell
+variables; <code>pipefail</code> makes pipeline failures visible.
+<code>umask 077</code> restricts newly created private state files to
+the owner by default. darc checks that standard input and output are
+interactive terminal devices, installs only approved missing packages,
+creates private state directories and uses <code>flock</code> to avoid
+concurrent instances using the same state. It restores existing settings
+and an interrupted run status without executing settings as shell
+code.</p>
+<h3 id="step-2--source-inventory">Step 2 — Source inventory</h3>
+<p>The Bash controller launches the same script in its internal worker
+mode with the operation <code>scan</code>. That dispatches to Python's
+<code>worker()</code> and uses a separate per-remote database and log.
+The underlying read-only command is equivalent to:</p>
+<pre class="bash"><code>rclone lsjson dropbox: --recursive --no-mimetype --no-modtime --log-level ERROR</code></pre>
+<p><code>listing_records()</code> incrementally decodes the JSON array
+instead of needing to hold the entire listing in memory. It rejects
+incomplete or malformed listings. <code>insert_item()</code> creates
+rows for discovered entries and their parent folders. The worker
+periodically commits batches to SQLite; the UI can read them while
+discovery continues.</p>
+<p>The entire configured remote is inventoried during source browsing.
+During a backup or verification, a fresh crawl applies the saved
+selection's filters and checks that explicitly chosen paths still exist
+with the expected type.</p>
+<h3 id="step-3--selection-persistence-and-recursive-filtering">Step 3 —
+Selection persistence and recursive filtering</h3>
+<p>A simplified example of the actual per-remote JSON format is:</p>
+<pre class="json"><code>{
+  &quot;source&quot;: &quot;dropbox:&quot;,
+  &quot;mode&quot;: &quot;items&quot;,
+  &quot;items&quot;: [
+    {&quot;path&quot;: &quot;Documents/Taxes&quot;, &quot;dir&quot;: true},
+    {&quot;path&quot;: &quot;Photos/family.jpg&quot;, &quot;dir&quot;: false}
+  ]
+}</code></pre>
+<p>For a full remote selection the mode is <code>all</code>, with an
+empty items list. Selected paths are relative to the remote root. The
+script rejects malformed paths and selections for a different source.
+The picker atomically replaces the selection file when saving.</p>
+<p>The selected example becomes the following rclone filter rules:</p>
+<pre class="text"><code>+ /Documents/Taxes/
++ /Documents/Taxes/**
++ /Photos/family.jpg
+- **</code></pre>
+<p>The leading slash anchors matches to the remote root, the recursive
+rule includes folder contents, and the final rule excludes the
+unselected remainder. The real code escapes glob metacharacters and
+whitespace when constructing these rules. Each filtered job uses a
+private temporary file passed to <code>--filter-from</code>; the same
+rules govern the job's crawl, copy and verification. For mode
+<code>all</code>, no filter file is applied.</p>
+<h3 id="step-4--validate-the-destination-then-transfer">Step 4 —
+Validate the destination, then transfer</h3>
+<p><code>start_job()</code> checks the source, destination identity,
+saved selection and free space before creating an archive. The worker
+holds the destination as its working directory to discourage accidental
+normal unmount and rechecks mount identity following the crawl. A
+distinct named run supplies the backup-version directory.</p>
+<p>This command illustrates the rclone copy operation used in the worker
+(substitute the actual paths and timestamp):</p>
+<pre class="bash"><code>rclone copy dropbox: &quot;/path/to/profile/Files&quot; \
+  --backup-dir &quot;/path/to/profile/Versions/RUN_TIMESTAMP&quot; \
+  --create-empty-src-dirs \
+  --transfers 4 --checkers 8 \
+  --use-json-log --log-level DEBUG --stats 1s --stats-one-line</code></pre>
+<p>For a selective job, it additionally supplies
+<code>--filter-from</code>. <code>copy</code> makes additions and
+updates without removing unmatched destination files.
+<code>--backup-dir</code> retains replaced versions;
+<code>--create-empty-src-dirs</code> preserves selected empty
+directories where supported. Four concurrent transfers and eight
+checkers may operate, so work is not necessarily in strict
+folder-by-folder order. The UI follows one reported active file and
+folder, not a serial queue of every transfer.</p>
+<p>The verification path substitutes:</p>
+<pre class="bash"><code>rclone check dropbox: &quot;/path/to/profile/Files&quot; \
+  --one-way --checkers 8 \
+  --use-json-log --log-level DEBUG --stats 1s --stats-one-line</code></pre>
+<p>Use the application's R and V actions for normal operations; the
+examples explain the internal commands rather than replace the app's
+safety checks.</p>
+<h3 id="step-5--database-schema-and-progress">Step 5 — Database schema
+and progress</h3>
+<p>Each job's SQLite database is opened in write-ahead logging (WAL)
+mode so that the worker can update state while the dashboard reads
+it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>Fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>entries</td>
+<td>path (primary key), parent, name, is_dir, size, state, percent</td>
+<td>One row per discovered file/folder, hierarchy, byte size, processing
+status and percentage</td>
+</tr>
+<tr class="even">
+<td>meta</td>
+<td>key (primary key), value (JSON)</td>
+<td>Current phase, source, focused folder/file, latest statistics,
+errors, crawl completion</td>
+</tr>
+</tbody>
+</table>
+<p>The worker parses rclone JSON statistics and logs. Transfer/check
+events update ACTIVE states; messages beginning with Copied mark
+successful copies DONE; Unchanged skipping marks SKIP; verification OK
+marks checked files DONE. Errors mark affected entries ERROR and update
+the latest error metadata. Interrupted active entries become pending. An
+overall successful process does not fabricate missing individual file
+events.</p>
+<p>The dashboard's two progress measures have distinct meanings:</p>
+<ul>
+<li><strong>FILE</strong> is the percentage and processed bytes of the
+current reported file, when available.</li>
+<li><strong>DROPBOX</strong> is the accounted bytes of the selected
+inventory divided by its total byte size. It includes DONE and SKIP
+bytes plus the reported fraction of active file bytes. If all files are
+zero-size, completed file count is used instead. It is not the amount
+freshly downloaded, or the total account's quota if you selected a
+subset.</li>
+</ul>
+<p>The total remains unknown until the crawl finishes. A 100% bar is not
+displayed merely because a metadata scan finished. During verification,
+statistics describe checking rather than downloading. The overall
+display may not reach 100% if individual events were unobserved; review
+the job result and verification log as well.</p>
+<h3 id="step-6--non-flickering-terminal-rendering">Step 6 —
+Non-flickering terminal rendering</h3>
+<p><code>show_grid()</code> builds a frame using <code>tput</code>
+dimensions. <code>present_grid()</code> compares the new rows against
+the previous frame and cursor-addresses only changed rows, instead of
+clearing the screen on every refresh. Full repaint is reserved for
+changes such as terminal resize or dialog transitions. The Python dialog
+renderer also manages overlays and restores the saved background. This
+reduces flicker and reflow, though resizing, animated progress or
+different terminal emulators can still cause visible changes.</p>
+<p>The main loop uses timed single-key reads while supervising the
+independent worker. This allows the interface to process Pause, Follow,
+Log and other allowed actions while transfers continue. Worker-side
+space monitoring runs in a Python thread. Source, destination and
+storage dialogs are intentionally guarded during active jobs to avoid
+changing a running job's configuration.</p>
+<h3 id="step-7--error-handling-and-cleanup">Step 7 — Error handling and
+cleanup</h3>
+<p>Signals (SIGTERM, SIGINT, SIGHUP) set the worker's stop flag and
+terminate the active child. The worker commits final state, publishes
+logs and cleans its temporary filter. <code>poll_job()</code> interprets
+the exit status: normal completion, a requested pause, a space-guard
+stop or failure. <code>cleanup()</code> waits for active jobs, restores
+cursor and terminal state and leaves the backup and persistent settings
+available for the next launch.</p>
+<h2 id="10-security-reliability-and-limitations">10. Security,
+reliability and limitations</h2>
+<ul>
+<li>Dropbox login takes place through the official browser-based OAuth
+flow. rclone stores the authorization in its own configuration, not
+darc's five-line settings file. The scope and security of that
+authorization depend on rclone's configuration.</li>
+<li>The application masks sudo, encrypted rclone configuration and LUKS
+password inputs. The rclone configuration password is used through the
+session environment when necessary. Do not expose that environment to
+untrusted software or run the program as another user.</li>
+<li>New app state is private by default. The filesystem holding the
+archive ultimately controls access to backed-up files. Files on a
+conventional external drive are not encrypted by darc; use an
+appropriately encrypted filesystem or configured encryption workflow if
+required.</li>
+<li>Device discovery, mount identity checks and protection against
+symlinks reduce accidental writes to the wrong storage. They do not make
+a forced disconnect or damaged disk safe. Do not unplug a working
+drive.</li>
+<li>The program copies content exposed through the selected remote. It
+does not guarantee export of every Dropbox-specific feature such as
+shared-link metadata, comments, cloud-only document features,
+permissions, account settings or cloud version history. Team folders or
+access-limited content depend on the remote's configuration.</li>
+<li>A backup is not an atomic cloud snapshot: files may change between
+the crawl and the transfer. Choose a quiet period and verify; rerun if
+necessary.</li>
+<li>File and directory names, filesystem capabilities, local
+modification times, backend differences, network errors and rclone
+version differences may affect behavior. A compatibility error should be
+corrected rather than bypassed.</li>
+<li>darc keeps older versions of replaced copies and does not
+automatically prune them. It does not include a retention scheduler,
+automatic restore, continuous monitoring or a scheduled unattended
+backup service.</li>
+<li>Maintain another independent backup where practical. Disconnect an
+external backup when not in use, and periodically open or restore sample
+files to confirm recoverability. A verification pass checks the selected
+current source, not every archived older version.</li>
+<li>This guide documents source behavior; real Dropbox authorization,
+hardware compatibility and filesystem policies must be verified on your
+own machine.</li>
+</ul>
+<h2 id="11-revision-history">11. Revision history</h2>
+<p>All listed program revisions are attributed to <strong>Teo
+Espero</strong>, as specified in the script header.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Version</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-12-30</td>
+<td>1.0.0</td>
+<td>Incremental backup, remembered destination, pause/resume</td>
+</tr>
+<tr class="even">
+<td>2026-12-30</td>
+<td>2.0.0</td>
+<td>Folder crawl, live file states, cyberpunk terminal interface</td>
+</tr>
+<tr class="odd">
+<td>2026-12-30</td>
+<td>2.2.0</td>
+<td>Progress/error dialogs, single-row hotkeys, newest-first logs</td>
+</tr>
+<tr class="even">
+<td>2026-12-30</td>
+<td>2.4.0</td>
+<td>30% reserve guard, dependency installer, password dialogs</td>
+</tr>
+<tr class="odd">
+<td>2026-12-30</td>
+<td>3.0.0</td>
+<td>Drive manager, LUKS unlock, safe eject, destination explorer,
+create/rename/delete, UUID recognition, audit log</td>
+</tr>
+<tr class="even">
+<td>2026-12-30</td>
+<td>3.1.0</td>
+<td>Full-screen box grid, differential redraw, resize-aware layout</td>
+</tr>
+<tr class="odd">
+<td>2026-12-30</td>
+<td>3.2.0</td>
+<td>Centered destination, mount, explorer and source dialogs; in-dialog
+input, browser OAuth and progress; prompts and shutdown in UI</td>
+</tr>
+<tr class="even">
+<td>2026-12-30</td>
+<td>3.3.0</td>
+<td>Read-only source inventory on connection, multi-select
+files/folders, saved per-remote selection, selective recursive
+backups</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Documentation release:</strong> 3.3.0 — December 30,
+2026.</p>
+<p><strong>darc</strong> — Dropbox Archive &amp; Recovery Console •
+Author: Teo Espero</p>
+<footer>darc 3.3.0 • Technical reference • Offline HTML edition</footer>
+</main>
+</div>
+</body>
+</html>
